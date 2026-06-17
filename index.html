@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yogeshwaran's JS Portfolio</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; text-align: center; padding: 50px; }
+        .container { background: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 15px; shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px; }
+        button:hover { background: #218838; }
+        .hidden { display: none; }
+        #project-area { margin-top: 20px; text-align: left; background: #e9ecef; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="welcome-text">Loading Portfolio...</h1>
+        <p>This page is powered by <b>JavaScript</b>.</p>
+
+        <!-- The Interaction Buttons -->
+        <button onclick="showAbout()">Show My Goal</button>
+        <button onclick="showProjects()">View My Projects</button>
+
+        <!-- Where the magic happens -->
+        <div id="content-box" class="hidden">
+            <h2 id="section-title"></h2>
+            <div id="section-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Using JS to change text as soon as the page loads
+        document.getElementById("welcome-text").innerText = "Welcome, I'm Yogeshwaran MJ";
+
+        // 2. Data stored in JavaScript (The Brain)
+        const myData = {
+            goal: "To bridge the gap between business problems and technical solutions using Data Science.",
+            projects: [
+                "📊 Fabric Demand Analysis (Excel)",
+                "🗄️ E-commerce Database (SQL)",
+                "📈 Sales Dashboard (Power BI)"
+            ]
+        };
+
+        // 3. The logic to show the "About" section
+        function showAbout() {
+            const box = document.getElementById("content-box");
+            box.classList.remove("hidden");
+            document.getElementById("section-title").innerText = "My Professional Goal";
+            document.getElementById("section-body").innerText = myData.goal;
+        }
+
+        // 4. The logic to show the "Projects" section
+        function showProjects() {
+            const box = document.getElementById("content-box");
+            box.classList.remove("hidden");
+            document.getElementById("section-title").innerText = "Featured Projects";
+            
+            // Using JS to create a list
+            let listHtml = "<ul>";
+            myData.projects.forEach(item => {
+                listHtml += `<li>${item}</li>`;
+            });
+            listHtml += "</ul>";
+            
+            document.getElementById("section-body").innerHTML = listHtml;
+        }
+    </script>
+
+</body>
+</html>
